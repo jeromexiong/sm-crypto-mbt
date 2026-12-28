@@ -50,6 +50,14 @@ jobs:
           chmod 600 "$HOME/.moon/credentials.json"
           moon publish
 
+      - name: Publish usage skill to Mooncakes Skills
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' moon.mod)
+          moonx moonbit-community/skills \
+            --moon-home "$HOME/.moon" \
+            publish ./skills/sm-crypto-mbt \
+            --version "$version"
+
       - name: Create GitHub release with Mooncakes package
         env:
           GH_TOKEN: ${{ github.token }}

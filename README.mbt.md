@@ -1,6 +1,6 @@
 # sm-crypto-mbt
 
-[GitHub](https://github.com/jeromexiong/sm-crypto-mbt) · [Mooncakes](https://mooncakes.io/docs/jeromexiong/sm-crypto-mbt)
+[GitHub](https://github.com/jeromexiong/sm-crypto-mbt) · [Mooncakes](https://mooncakes.io/docs/jeromexiong/sm-crypto-mbt) · [使用 Skill](https://mooncakes.io/skills/jeromexiong/sm-crypto-mbt@0.1.4)
 
 `sm-crypto-x` 接口的纯 MoonBit 实现：SM2 / SM3 / SM4 国密算法，保留 ECDH、PBKDF2-HMAC-SM3、SM4-CTR 等增强接口，不依赖 Rust 核心、WebAssembly 胶水或 JavaScript 密码库。
 
@@ -190,7 +190,7 @@ node scripts/interop.mjs
 
 ## 发布
 
-推送 `v*` tag 会触发 `.github/workflows/release.yml`：校验 tag 与 `moon.mod` 版本一致，运行全目标测试，发布到 Mooncakes，并创建 GitHub Release 上传 Mooncakes 源码包。仓库需配置 Actions secret `MOONCAKES_TOKEN`（MoonBit 发布 token）。
+推送 `v*` tag 会触发 `.github/workflows/release.yml`：校验 tag 与 `moon.mod` 版本一致，运行全目标测试，发布到 Mooncakes，并把 [skills/sm-crypto-mbt](skills/sm-crypto-mbt/SKILL.md) 同步发布到 Mooncakes Skills，最后创建 GitHub Release 上传 Mooncakes 源码包。仓库需配置 Actions secret `MOONCAKES_TOKEN`（MoonBit 发布 token）。
 
 ## 目录
 
