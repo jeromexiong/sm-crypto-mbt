@@ -1,0 +1,12 @@
+import {
+  "moonbitlang/core/bigint",
+  "moonbitlang/core/encoding/hex",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/env",
+}
+
+import {
+  "moonbitlang/core/encoding/hex",
+  "moonbitlang/core/test",
+  "jeromexiong/sm-crypto-mbt/src" @smx,
+} for "test"

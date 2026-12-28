@@ -1,0 +1,91 @@
+// Generated file, DON'T EDIT IT
+package "jeromexiong/sm-crypto-mbt/src"
+
+// Values
+pub fn ensureSm2Ready() -> Unit
+
+pub fn sm2ComparePublicKey(String, String) -> Bool
+
+pub fn sm2CompressPublicKey(String) -> String raise Failure
+
+pub fn sm2ComputeZ(String, userId? : String) -> String raise Failure
+
+pub fn sm2Decrypt(String, String, cipherMode? : Int32) -> String raise Failure
+
+pub fn sm2Ecdh(String, String) -> String raise Failure
+
+pub fn sm2Encrypt(String, String, cipherMode? : Int32) -> String raise Failure
+
+pub fn sm2GenerateKeyPair() -> Sm2KeyPair raise Failure
+
+pub fn sm2GetPoint() -> Sm2Point raise Failure
+
+pub fn sm2GetPublicKeyFromPrivateKey(String) -> String raise Failure
+
+pub fn sm2Sign(String, String, options? : Sm2SignOptions) -> String raise Failure
+
+pub fn sm2VerifyPublicKey(String) -> Bool
+
+pub fn sm2VerifySignature(String, String, String, options? : Sm2VerifyOptions) -> Bool
+
+pub fn sm3(String, options? : Sm3Options) -> String
+
+pub fn sm3Pbkdf2(String, String, iterations? : Int32, outLength? : Int32) -> String raise Failure
+
+pub fn sm4CtrCrypt(String, String, String) -> String raise Failure
+
+pub fn sm4Decrypt(String, String, options? : Sm4Options) -> Sm4Result raise Failure
+
+pub fn sm4Encrypt(String, String, options? : Sm4Options) -> Sm4Result raise Failure
+
+// Errors
+
+// Types and methods
+pub struct Sm2KeyPair {
+  privateKey : String
+  publicKey : String
+}
+
+pub struct Sm2Point {
+  privateKey : String
+  publicKey : String
+  k : String
+  x1 : String
+}
+
+pub struct Sm2SignOptions {
+  der : Bool
+  hash : Bool
+  publicKey : String?
+  userId : String?
+}
+pub fn Sm2SignOptions::new(der? : Bool, hash? : Bool, publicKey? : String, userId? : String) -> Self
+
+pub struct Sm2VerifyOptions {
+  der : Bool
+  hash : Bool
+  userId : String?
+}
+pub fn Sm2VerifyOptions::new(der? : Bool, hash? : Bool, userId? : String) -> Self
+
+pub struct Sm3Options {
+  key : String?
+}
+pub fn Sm3Options::new(key? : String) -> Self
+
+pub struct Sm4Options {
+  padding : String?
+  mode : String?
+  iv : String?
+  output : String?
+}
+pub fn Sm4Options::new(padding? : String, mode? : String, iv? : String, output? : String) -> Self
+
+pub enum Sm4Result {
+  Text(String)
+  Raw(Bytes)
+}
+
+// Type aliases
+
+// Traits

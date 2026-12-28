@@ -1,0 +1,8 @@
+import {
+  "jeromexiong/sm-crypto-mbt/src" @smx,
+  "moonbitlang/core/env",
+  "moonbitlang/core/encoding/hex",
+  "moonbitlang/core/encoding/utf8",
+}
+
+pkgtype(kind: "executable")
