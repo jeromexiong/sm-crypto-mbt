@@ -188,6 +188,10 @@ node scripts/interop.mjs
 
 脚本默认读取同级仓库的参考包 `../sm-crypto-x/test/ref/sm-crypto-0.5.9.esm.js`，也可用 `SM_CRYPTO_REF=/path/to/ref.js` 指定。矩阵覆盖 SM3/HMAC/PBKDF2、SM4 全模式/填充/数组输出/CTR、SM2 公钥操作/Z/ECDH、双向加解密、`hash × der × userId` 签名验签、密钥生成，共 555 项检查。
 
+## 发布
+
+推送 `v*` tag 会触发 `.github/workflows/release.yml`：校验 tag 与 `moon.mod` 版本一致，运行全目标测试，发布到 Mooncakes，并创建 GitHub Release 上传 Mooncakes 源码包。仓库需配置 Actions secret `MOONCAKES_TOKEN`（MoonBit 发布 token）。
+
 ## 目录
 
 | 文件 | 内容 |

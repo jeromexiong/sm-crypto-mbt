@@ -1,0 +1,62 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install MoonBit toolchain
+        uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
+
+      - name: Show MoonBit version
+        run: moon version --all
+
+      - name: Check tag matches moon.mod version
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' moon.mod)
+          test -n "$version"
+          test "$GITHUB_REF_NAME" = "v$version" || {
+            echo "Tag $GITHUB_REF_NAME does not match moon.mod version v$version"
+            exit 1
+          }
+
+      - name: Refresh registry metadata
+        run: moon update
+
+      - name: Run tests on all targets
+        run: moon test --target all --deny-warn
+
+      - name: Publish to Mooncakes
+        env:
+          MOONCAKES_TOKEN: ${{ secrets.MOONCAKES_TOKEN }}
+        run: |
+          test -n "$MOONCAKES_TOKEN" || {
+            echo "Missing repository secret MOONCAKES_TOKEN"
+            exit 1
+          }
+          mkdir -p "$HOME/.moon"
+          cat > "$HOME/.moon/credentials.json" <<EOF
+          {"token":"$MOONCAKES_TOKEN","username":"jeromexiong","registry_api":"https://mooncakes.io"}
+          EOF
+          chmod 600 "$HOME/.moon/credentials.json"
+          moon publish
+
+      - name: Create GitHub release with Mooncakes package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' moon.mod)
+          asset=$(find _build/publish -maxdepth 1 -type f -name "*-${version}.zip" -print -quit)
+          test -n "$asset"
+          gh release create "$GITHUB_REF_NAME" "$asset" \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes
