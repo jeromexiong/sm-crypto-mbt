@@ -115,3 +115,5 @@ assert_eq(decrypted, "123456")
 
 - Repository: https://github.com/jeromexiong/sm-crypto-mbt
 - Mooncakes: https://mooncakes.io/docs/jeromexiong/sm-crypto-mbt
+- Chinese README: https://github.com/jeromexiong/sm-crypto-mbt/blob/main/README.mbt.md
+- English README: https://github.com/jeromexiong/sm-crypto-mbt/blob/main/docs/en/README.md

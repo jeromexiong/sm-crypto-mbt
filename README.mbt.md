@@ -1,6 +1,8 @@
 # sm-crypto-mbt
 
-[GitHub](https://github.com/jeromexiong/sm-crypto-mbt) · [Mooncakes](https://mooncakes.io/docs/jeromexiong/sm-crypto-mbt) · [使用 Skill](https://mooncakes.io/skills/jeromexiong/sm-crypto-mbt@0.1.4)
+中文 | [English](https://github.com/jeromexiong/sm-crypto-mbt/blob/main/docs/en/README.md)
+
+[GitHub](https://github.com/jeromexiong/sm-crypto-mbt) · [Mooncakes](https://mooncakes.io/docs/jeromexiong/sm-crypto-mbt) · [使用 Skill](https://mooncakes.io/skills/jeromexiong/sm-crypto-mbt@0.1.5)
 
 `sm-crypto-x` 接口的纯 MoonBit 实现：SM2 / SM3 / SM4 国密算法，保留 ECDH、PBKDF2-HMAC-SM3、SM4-CTR 等增强接口，不依赖 Rust 核心、WebAssembly 胶水或 JavaScript 密码库。
 
